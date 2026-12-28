@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id" class="pre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Muhammad Bintang · Portofolio</title>
+<meta name="description" content="Portofolio Muhammad Bintang, desainer sosial media dan UI/UX sekaligus developer web app dari Jakarta.">
+<meta name="theme-color" content="#f5f5f7">
+<link rel="icon" href="foto/avatar.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="foto/avatar-180.png">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>
+  try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t } catch (e) {}
+  /* kalau skrip utama gagal dimuat, isi tetap tampil */
+  setTimeout(function () { if (!window.__boot) document.documentElement.classList.remove("pre") }, 3000);
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Langsung ke isi</a>
+<div class="mb-progress" aria-hidden="true"></div>
+<header class="mb" id="mb"></header>
+
+<main id="main">
+  <section class="hero" id="home" aria-labelledby="hero-title">
+    <div class="hero-in">
+      <h1 class="headline" id="hero-title"></h1>
+      <div class="hero-foot">
+        <button class="btn" type="button" data-go="work" id="cta"></button>
+        <p class="hero-sub" id="hero-sub"></p>
+      </div>
+    </div>
+    <button class="say" type="button" data-go="chat" id="say"><i></i><span></span></button>
+    <div class="stickers" id="stickers" aria-hidden="true"></div>
+  </section>
+
+  <section class="story" id="tentang" aria-label="Tentang aku dan karya">
+    <div class="stage" id="stage">
+      <div class="about" id="about">
+        <article class="ab" id="ab" aria-labelledby="ab-hi"></article>
+      </div>
+
+      <div class="folder-wrap" id="folder-wrap">
+        <button class="folder" id="folder" type="button" aria-label="Buka folder Karya">
+          <span class="f-back"></span><span class="f-paper"></span><span class="f-paper p2"></span><span class="f-front"></span>
+        </button>
+        <span class="folder-lbl">Karya</span>
+        <span class="folder-hint">klik untuk membuka</span>
+      </div>
+
+      <div class="desk" id="desk" data-lenis-prevent>
+        <div class="wall" id="wall" aria-hidden="true"></div>
+        <div class="papers" id="papers"></div>
+        <div class="wins" id="wins"></div>
+        <nav class="dock" id="dock" aria-label="Dock aplikasi"></nav>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="print-root" id="print-root" aria-hidden="true"></div>
+
+<script src="data.js"></script>
+<script src="logos.js"></script>
+<script src="copy.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
