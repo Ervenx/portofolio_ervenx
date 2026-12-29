@@ -1,5 +1,5 @@
 /* Aplikasi Pengalaman, Sertifikat, Tech stack, Catatan, dan CV. Semua isi dari data.js. */
-import { $, $$, h, D, C, EXP, CREDS, TOOLS, PROJECTS, FIELD, pic, logo, credIcon, reduced, enter, SOFT, frag, mailLink, gmailLink, SOCIALS, city, firstName } from "./core.js";
+import { $, $$, h, D, C, EXP, CREDS, TOOLS, PROJECTS, CATS, FIELD, pic, expPic, logo, credIcon, reduced, enter, SOFT, frag, mailLink, gmailLink, SOCIALS, city, firstName } from "./core.js";
 import { ic } from "./icons.js";
 import { registerApp, openApp } from "./desktop.js";
 import { zoom } from "./zoom.js";
@@ -35,8 +35,16 @@ registerApp("experience", {
       const meta = h("div", { class: "ex-meta" }, h("span", { class: "chip", html: `${ic("clock")}${e.period}` }), h("span", { class: "chip" }, FIELD[e.field] || FIELD[""]), e.now ? h("span", { class: "badge" }, "Masih berjalan") : null);
       const left = h("div", null, h("h4", null, e.role), h("p", { class: "place" }, e.place), meta, h("p", null, e.desc));
       det.replaceChildren(left);
-      det.classList.toggle("solo", !e.project);
-      if (e.project) {
+      det.classList.toggle("solo", !e.photo && !e.project);
+      if (e.photo) {
+        /* foto kegiatan (29 Des 2026): tampil utuh, portrait atau landscape, tingginya dibatasi supaya muat di jendela; ketuk = perbesar */
+        const alt = `Foto ${e.role}, ${e.place}`;
+        const ph = h("button", { class: "ex-ph", type: "button", "aria-label": `Perbesar foto ${e.role}, ${e.place}` }, h("img", { src: expPic(e.photo, true), alt, decoding: "async" }));
+        ph.addEventListener("click", () => zoom(w, expPic(e.photo), alt, ph));
+        const side = h("div", { class: "ex-side" }, ph);
+        if (e.project) side.append(h("button", { class: "ex-to", type: "button", html: `${ic("folder")}Lihat proyek ${e.project.title}`, onclick: ev => openApp("project", { id: e.project.id }, { from: ev.currentTarget }) }));
+        det.append(side);
+      } else if (e.project) {
         const pb = h("button", { class: "ex-pic", type: "button" }, h("img", { src: pic(e.project.photos[0], true), alt: "", decoding: "async" }), h("small", { html: `${ic("folder")}Lihat proyek ${e.project.title}` }));
         pb.addEventListener("click", () => openApp("project", { id: e.project.id }, { from: pb }));
         det.append(pb);
@@ -133,14 +141,16 @@ registerApp("notes", {
   build(w) {
     const now = EXP.filter(e => e.now);
     const used = [...TOOLS].sort((a, b) => b.projects.length - a.projects.length).slice(0, 3);
-    const nD = PROJECTS.filter(p => p.field === "design").length, nC = PROJECTS.filter(p => p.field === "code").length;
+    /* jumlah per kategori; proyek yang masuk dua kategori disebut terpisah supaya angkanya tidak terkesan dobel */
+    const perCat = CATS.map(c => `${PROJECTS.filter(p => p.cats.includes(c.key)).length} ${c.key === "uiux" ? c.label : c.label.toLowerCase()}`).join(", ");
+    const multi = PROJECTS.filter(p => p.cats.length > 1).length;
     const note = (title, color, rot, ...body) => h("article", { class: "note", style: { "--nc": color, "--rot": `${rot}deg` } }, h("b", null, title), ...body);
     const p = t => h("p", null, t);
     const notes = [
       note("Sekarang", "#fff3a8", -1.6, ...now.map(e => p(`${e.role}, ${e.place}.`))),
       note("Paling sering kupakai", "#cdf3c9", 1.2, p(used.map(t => `${t.name} (${t.projects.length} proyek)`).join(", ") + ".")),
       note("Pegangan", "#ffd7e1", -.8, p(`${D.intro}.`)),
-      note("Dalam angka", "#d3e8ff", 1.6, p(`${PROJECTS.length} proyek: ${nD} desain, ${nC} programming. ${EXP.length} pengalaman dan ${CREDS.length} sertifikat.`)),
+      note("Dalam angka", "#d3e8ff", 1.6, p(`${PROJECTS.length} proyek: ${perCat}${multi ? ` (${multi} proyek masuk dua kategori)` : ""}. ${EXP.length} pengalaman dan ${CREDS.length} sertifikat.`)),
       note("Kontak", "#e6dcff", -1.2, h("p", null, h("a", { href: mailLink("Halo dari portofolio", "") }, D.email.split("@")[0], h("wbr"), `@${D.email.split("@")[1]}`)),
         SOCIALS.length ? h("p", { class: "soc" }, ...SOCIALS.flatMap(([n, u], i) => [i ? " · " : null, h("a", { href: u, target: "_blank", rel: "noopener" }, n)])) : null)
     ];

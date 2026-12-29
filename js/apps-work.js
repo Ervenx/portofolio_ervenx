@@ -1,5 +1,5 @@
 /* Aplikasi Karya (daftar proyek), Proyek (studi kasus sebagai obrolan), dan Foto. */
-import { $, $$, h, C, D, PROJECTS, pic, logo, norm, cap, reduced, enter, play, SOFT, EASE_IO, frag } from "./core.js";
+import { $, $$, h, C, D, PROJECTS, CATS, pic, logo, norm, cap, reduced, enter, play, SOFT, EASE_IO, frag } from "./core.js";
 import { ic } from "./icons.js";
 import { registerApp, openApp, getWin } from "./desktop.js";
 import { zoom } from "./zoom.js";
@@ -21,8 +21,8 @@ registerApp("work", {
   build(w, params) {
     const filters = [
       { key: "all", label: "Semua", head: "Semua karya", icon: "grid", test: () => true },
-      { key: "design", label: "Desain", head: "Desain", icon: "pen", test: p => p.field === "design" },
-      { key: "code", label: "Programming", head: "Programming", icon: "code", test: p => p.field === "code" },
+      /* kategori (core.js CATS): satu proyek bisa muncul di lebih dari satu, misalnya Secant di UI/UX dan Programming */
+      ...CATS.map(c => ({ key: c.key, label: c.label, head: c.label, icon: c.icon, test: p => p.cats.includes(c.key) })),
       ...KINDS.map(k => ({ key: `k:${norm(k)}`, label: k, head: k, icon: "tag", kind: true, test: p => p.kinds.includes(k) }))
     ];
     let cur = filters[0], q = "", landing = !!params.landing;
@@ -291,7 +291,7 @@ registerApp("photos", {
     const all = PROJECTS.flatMap(p => p.photos.map((ph, k) => ({ p, ph, k })));
     let filter = "all", list = all, view = null, at = 0;
     const seg = h("div", { class: "seg", role: "group", "aria-label": "Saring foto" });
-    for (const [key, label] of [["all", "Semua"], ["design", "Desain"], ["code", "Programming"]]) {
+    for (const [key, label] of [["all", "Semua"], ...CATS.map(c => [c.key, c.short])]) {
       const b = h("button", { type: "button", "aria-pressed": String(key === filter), dataset: { k: key } }, label);
       b.addEventListener("click", () => { filter = key; $$("button", seg).forEach(x => x.setAttribute("aria-pressed", String(x === b))); render(); });
       seg.append(b);
@@ -301,7 +301,7 @@ registerApp("photos", {
     w.body.append(h("div", { class: "ph" }, h("div", { class: "ph-top" }, h("h3", null, "Foto", count), seg), grid));
 
     function render() {
-      list = filter === "all" ? all : all.filter(x => x.p.field === filter);
+      list = filter === "all" ? all : all.filter(x => x.p.cats.includes(filter));
       count.textContent = `${list.length} foto`;
       grid.replaceChildren(...list.map((x, i) => {
         const b = h("button", { type: "button", "aria-label": `${x.p.title}, gambar ${x.k + 1}` }, h("img", { src: pic(x.ph, true), alt: "", loading: "lazy", decoding: "async" }));

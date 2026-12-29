@@ -617,6 +617,14 @@ button.att { padding: 0; cursor: zoom-in; text-align: left; }
 .ex-pic:hover img { transform: translateY(-3px); }
 .ex-pic small { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--mute); }
 .ex-pic small .i { width: 14px; height: 14px; }
+/* foto pengalaman: utuh (tidak dipotong), lebar mengikuti tinggi yang dibatasi supaya muat di jendela */
+.ex-side { display: grid; gap: 10px; align-content: start; justify-items: start; min-width: 0; }
+.ex-ph { display: block; max-width: 100%; padding: 0; border-radius: 16px; cursor: zoom-in; }
+.ex-ph img { display: block; width: auto; height: auto; max-width: 100%; max-height: min(300px, 42vh); border-radius: 16px; background: var(--sunk); box-shadow: 0 16px 36px rgba(0, 0, 0, .14), 0 0 0 1px var(--line); transition: transform .5s var(--spring); }
+.ex-ph:hover img { transform: translateY(-3px); }
+.ex-ph:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.ex-to { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--mute); }
+.ex-to .i { width: 14px; height: 14px; }
 
 /* Sertifikat */
 .cr { display: grid; grid-template-columns: 264px minmax(0, 1fr); height: 100%; }

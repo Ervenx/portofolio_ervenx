@@ -11,7 +11,7 @@ const pad = (s, n) => esc(s) + " ".repeat(Math.max(1, n - String(s).length));
 const CMD = [
   ["bantuan", ["help", "?"], "daftar perintah"],
   ["tentang", ["about", "whoami"], "siapa aku"],
-  ["karya", ["work", "ls"], "daftar proyek (karya desain, karya kode)"],
+  ["karya", ["work", "ls"], "daftar proyek (karya sosmed, karya uiux, karya kode)"],
   ["buka", ["open"], "buka proyek, misalnya: buka plta"],
   ["pengalaman", ["experience"], "riwayat pengalaman"],
   ["sertifikat", ["certs"], "daftar sertifikat"],
@@ -51,8 +51,8 @@ registerApp("terminal", {
       },
       karya: args => {
         const a = norm(args[0] || "");
-        const field = /^(desain|design)/.test(a) ? "design" : /^(kode|code|programming|koding)/.test(a) ? "code" : "";
-        const list = PROJECTS.filter(p => !field || p.field === field);
+        const cat = /^(ui|ux)/.test(a) ? "uiux" : /^(desain|design|sosmed|sosial|social)/.test(a) ? "sosmed" : /^(kode|code|programming|koding)/.test(a) ? "code" : "";
+        const list = PROJECTS.filter(p => !cat || p.cats.includes(cat));
         list.forEach(p => line(`<span class="t-key">${pad(p.id, 13)}</span>${esc(p.title)} <span class="t-dim">· ${esc(p.year)}</span>`));
         line(`<span class="t-dim">${list.length} proyek. ketik</span> <span class="t-cmd">buka &lt;nama&gt;</span> <span class="t-dim">untuk membuka.</span>`);
       },

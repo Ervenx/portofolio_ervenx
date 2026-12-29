@@ -29,7 +29,9 @@ const DATA = {
      Proyek programming (v2): foto utama = sampul "nama-sampul", lalu foto lamanya.
      Tiap foto punya dua ukuran: nama.webp (1280px) dan nama-kecil.webp (640px).
      Foto utama "" berarti belum ada, jadi gambar grid dari "art" yang tampil. year dan url boleh "".
-     url boleh berisi beberapa link: ["https://...", "https://..."]. */
+     url boleh berisi beberapa link: ["https://...", "https://..."].
+     cats = kategori di Karya (29 Des 2026): "sosmed" (desain sosial media), "uiux", "code" (programming); boleh lebih dari satu.
+     Tanpa cats: field design = sosmed, code = programming. Secant, InvenTrack, IR Lab juga masuk UI/UX karena desainnya dibuat sendiri. */
   projects: [
     { id: "gapaiskor", field: "design", art: "poster", title: "GapaiSkor", type: "Branding, poster, social media", year: "Desember 2024", tools: ["Canva"],
       role: { id: "Graphic designer freelance", en: "Freelance graphic designer" },
@@ -89,14 +91,36 @@ const DATA = {
       did: { id: ["Sekitar 10 slide carousel Instagram", "Penerapan panduan brand", "Revisi desain sampai siap terbit"],
              en: ["About 10 Instagram carousel slides", "Applying the brand guidelines", "Revising designs until ready to publish"] },
       url: ["https://www.instagram.com/growwithdamelin/", "https://www.instagram.com/damelin.id/"], photos: ["damelin-1", "damelin-2"] },
-    { id: "secant", field: "code", art: "dash", title: "Secant App", type: "Web app", year: "Juni 2025", tools: ["HTML", "CSS", "JavaScript", "Python"],
+    /* UI/UX (29 Des 2026): teks dari pemilik. Foto: nama-1 sampul mockup laptop, nama-2 galeri layar */
+    { id: "evoting", field: "design", cats: ["uiux"], art: "phone", title: "E-Voting Berbasis Blockchain", type: "UI design, landing page", year: "Agustus 2025", tools: ["Figma"],
+      role: { id: "UI designer dalam tim", en: "UI designer in a team" },
+      desc: { id: "Desain UI untuk Student Research Competition yang diadakan kampus. Sistemnya berupa e-voting berbasis blockchain yang dilengkapi Fraud Detection System, supaya setiap suara tercatat permanen dan kecurangan bisa dideteksi secara real-time.",
+              en: "UI design for a Student Research Competition held by my campus. The system is a blockchain-based e-voting platform with a Fraud Detection System, so every vote is recorded permanently and fraud can be detected in real time." },
+      did: { id: ["Landing page dan identitas visual kampanye", "Alur penggunaan dari login sampai memilih paslon", "Halaman profil tim dan FAQ"],
+             en: ["Landing page and campaign visual identity", "User flow from login to choosing a candidate pair", "Team profile page and FAQ"] },
+      url: "", photos: ["evoting-1", "evoting-2"] },
+    { id: "autosign", field: "design", cats: ["uiux"], art: "dash", title: "AutoSign", type: "UI/UX design, dashboard", year: "Oktober 2025", tools: ["Figma"],
+      role: "UI/UX designer",
+      desc: { id: "Tugas akhir mata kuliah Proyek Teknologi Informasi. Desain dashboard untuk sistem tanda tangan dokumen otomatis, mulai dari unggah dokumen dan alur persetujuan sampai jadwal penandatanganan.",
+              en: "The final project for the Information Technology Project course. A dashboard design for an automatic document signing system, from document upload and approval flows to signing schedules." },
+      did: { id: ["Dashboard ringkasan status dokumen", "Monitor dan unggah dokumen", "Alur persetujuan dan jadwal tanda tangan", "Notifikasi tenggat dokumen"],
+             en: ["Document status summary dashboard", "Document monitoring and upload", "Approval flows and signing schedules", "Document deadline notifications"] },
+      url: "", photos: ["autosign-1", "autosign-2"] },
+    { id: "bequest", field: "design", cats: ["uiux"], art: "dash", title: "Bequest", type: { id: "UI/UX design, studi kasus", en: "UI/UX design, case study" }, year: "Agustus 2026", tools: ["Figma"],
+      role: "UI/UX designer",
+      desc: { id: "Studi kasus UI/UX untuk platform warisan digital. Pengguna bisa mendata aset digitalnya, menunjuk wali yang dipercaya, dan mengatur apa yang terjadi pada tiap akun setelah mereka tiada. Ini proyek akhir UI/UX Design Bootcamp di Special Skill Indonesia, dirancang dengan metode Design Thinking.",
+              en: "A UI/UX case study for a digital legacy platform. Users can list their digital assets, appoint trusted guardians, and decide what happens to each account after they pass away. It was the final project of the UI/UX Design Bootcamp at Special Skill Indonesia, designed with the Design Thinking method." },
+      did: { id: ["Riset pengguna dengan Design Thinking, dari empathize sampai test", "Wireframe low-fidelity hingga desain high-fidelity", "Landing page dan alur pendaftaran aset digital", "Prototipe interaktif dan desain responsif"],
+             en: ["User research with Design Thinking, from empathize to test", "Low-fidelity wireframes through high-fidelity design", "Landing page and digital asset registration flow", "Interactive prototype and responsive design"] },
+      url: "", photos: ["bequest-1", "bequest-2"] },
+    { id: "secant", field: "code", cats: ["code", "uiux"], art: "dash", title: "Secant App", type: "Web app", year: "Juni 2025", tools: ["HTML", "CSS", "JavaScript", "Python"],
       role: { id: "Full-stack developer dan UI designer", en: "Full-stack developer and UI designer" },
       desc: { id: "Tugas akhir mata kuliah Metode Numerik. Aplikasi web ini mencari akar persamaan dengan Metode Secant dari fungsi dan dua tebakan awal yang dimasukkan pengguna.",
               en: "The final project for the Numerical Methods course. This web app finds the root of an equation with the Secant Method, from a function and two initial guesses entered by the user." },
       did: { id: ["Input fungsi sendiri untuk dicari akarnya", "Input dua tebakan awal (x0 dan x1)", "Perhitungan dan visualisasi iterasi secara real-time"],
              en: ["Custom function input for root finding", "Two initial guesses (x0 and x1)", "Real-time calculation and visualization of the iterations"] },
       url: "", photos: ["secant-sampul", "secant-1", "secant-2"] },
-    { id: "inventrack", field: "code", art: "shop", title: "InvenTrack Pro", type: "Web app", year: "April 2026", tools: ["PHP", "MySQL", "Tailwind CSS", "Alpine.js"],
+    { id: "inventrack", field: "code", cats: ["code", "uiux"], art: "shop", title: "InvenTrack Pro", type: "Web app", year: "April 2026", tools: ["PHP", "MySQL", "Tailwind CSS", "Alpine.js"],
       role: "Full-stack developer",
       desc: { id: "Aplikasi web untuk mengelola inventaris organisasi. User mengajukan peminjaman atau pengambilan barang, admin menyetujui, dan statusnya terpantau secara real-time.",
               en: "A web app for managing an organization's inventory. Users request to borrow or take items, admins approve them, and the status is tracked in real time." },
@@ -124,7 +148,7 @@ const DATA = {
       did: { id: ["Katalog dan pencarian barang temuan", "Pencocokan otomatis dengan laporan kehilangan", "Verifikasi klaim kepemilikan", "Pencatatan serah terima dengan bukti foto"],
              en: ["Catalog and search of found items", "Automatic matching with lost item reports", "Ownership claim verification", "Handover records with photo proof"] },
       url: "https://temukembali-4hn1.vercel.app/", photos: ["temukembali-sampul", "temukembali-1", "temukembali-2"] },
-    { id: "irlab", field: "code", art: "game", title: "IR Lab Landing Page", type: "Landing page", year: "Desember 2026", tools: ["Laravel", "Tailwind CSS", "Alpine.js", "MySQL"],
+    { id: "irlab", field: "code", cats: ["code", "uiux"], art: "game", title: "IR Lab Landing Page", type: "Landing page", year: "Desember 2026", tools: ["Laravel", "Tailwind CSS", "Alpine.js", "MySQL"],
       role: "Full-stack developer",
       desc: { id: "Website resmi Laboratorium Information Retrieval di Institut Teknologi PLN. Pengunjung bisa mengenal program lab, melihat karya anggotanya, dan belajar Python langsung di browser.",
               en: "The official website of the Information Retrieval Laboratory at Institut Teknologi PLN. Visitors can get to know the lab's programs, see its members' work, and learn Python right in the browser." },
@@ -178,20 +202,21 @@ const DATA = {
   ],
 
   /* bagian Experience di web: sama dengan profil LinkedIn (urutan, jabatan, tempat, periode); deskripsi diringkas.
-     [periode, jabatan, tempat, bidang: design | code | both, deskripsi] */
+     [periode, jabatan, tempat, bidang: design | code | both, deskripsi, foto]
+     foto (boleh tidak ada) = nama file di folder pengalaman/ tanpa .webp, dua ukuran seperti foto proyek (foto dari pemilik, 29 Des 2026) */
   experience: [
     ["September 2025 – sekarang", "Computer Lab Assistant", "Information Retrieval Laboratory", "code",
       { id: "Mengajar dan mendampingi praktikum, menyusun modul praktikum, serta merawat perangkat lunak dan perangkat keras lab tiap semester. Ikut menyelenggarakan workshop tahunan bersama asisten lain.",
-        en: "Teaching and assisting practicum sessions, preparing practicum modules, and maintaining the lab's software and hardware every semester. Also helps run the annual workshop with the other assistants." }],
+        en: "Teaching and assisting practicum sessions, preparing practicum modules, and maintaining the lab's software and hardware every semester. Also helps run the annual workshop with the other assistants." }, "lab-ir"],
     ["Oktober – Desember 2026", "Graphic Design Intern", "Damelin.id", "design",
       { id: "Mendesain sekitar 10 slide carousel Instagram tentang edukasi 3D printing dan promosi workshop public speaking. Brief dari content writer dan social media specialist diolah sesuai panduan brand, lalu direvisi dari masukan mentor sampai siap terbit.",
         en: "Designed about 10 Instagram carousel slides on 3D printing education and a public speaking workshop promotion. Briefs from the content writer and social media specialist were turned into designs that follow the brand guidelines, then revised from mentor feedback until ready to publish." }],
     ["Februari 2026", "General Sub-Division Intern", "PLN Icon Plus", "both",
       { id: "Mendigitalkan dokumen perusahaan, mengelola inventaris kantor beserta permintaannya, dan ditunjuk sebagai batch leader yang menjadi penghubung antara mentor dan peserta magang.",
-        en: "Digitized company documents, managed office inventory and its requests, and was appointed batch leader, the link between mentors and interns." }],
+        en: "Digitized company documents, managed office inventory and its requests, and was appointed batch leader, the link between mentors and interns." }, "icon-plus"],
     ["November 2024 – Oktober 2025", "Human Resources Staff", "Himpunan Mahasiswa Teknik Informatika ITPLN", "both",
       { id: "Mengoordinasikan delegasi anggota ke acara internal kampus dan antarkampus, memimpin Pelita (program magang organisasi untuk angkatan baru), dan ikut menjalankan Diksar, LDKM, serta LKMM Pra-TD.",
-        en: "Coordinated member delegations to internal and inter-campus events, led Pelita (the organization's internship program for new students), and helped run Diksar, LDKM, and LKMM Pra-TD." }],
+        en: "Coordinated member delegations to internal and inter-campus events, led Pelita (the organization's internship program for new students), and helped run Diksar, LDKM, and LKMM Pra-TD." }, "psdm"],
     ["Maret – Juli 2025", "Graphic Design Intern", "TemuDataku", "design",
       { id: "Mendesain konten edukasi untuk Instagram, dan bersama tim kreatif mengembangkan ide serta menjaga desain tetap sesuai visi brand.",
         en: "Designed educational content for Instagram, and with the creative team developed ideas and kept the designs in line with the brand's vision." }],

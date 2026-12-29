@@ -80,6 +80,14 @@ export function stopAnims(el) { el?.getAnimations?.().forEach(a => a.cancel()); 
 export const firstName = D.name.trim().split(/\s+/).pop();
 export const city = D.city.split(",")[0].trim();
 export const FIELD = { design: "Desain", code: "Programming", both: "Desain dan programming", "": "Umum" };
+/* kategori karya (29 Des 2026, permintaan pemilik): desain sosmed, UI/UX, programming. Isi tiap proyek dari cats di data.js
+   (boleh lebih dari satu); tanpa cats: field design = sosmed, code = programming. short = label di tombol yang sempit */
+export const CATS = [
+  { key: "sosmed", label: "Desain sosmed", short: "Sosmed", icon: "pen" },
+  { key: "uiux", label: "UI/UX", short: "UI/UX", icon: "layers" },
+  { key: "code", label: "Programming", short: "Programming", icon: "code" }
+];
+export const catLabel = k => (CATS.find(c => c.key === k) || {}).label || "";
 export const cap = s => (s ? s[0].toUpperCase() + s.slice(1) : s);
 export const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, "");
 
@@ -97,6 +105,7 @@ export const PROJECTS = D.projects.map((p, i) => ({
   ...p, i,
   urls: [].concat(p.url || []).filter(Boolean),
   kinds: p.type.split(/,| dan /).map(s => cap(s.trim())).filter(Boolean),
+  cats: [].concat(p.cats || (p.field === "code" ? "code" : "sosmed")),
   photos: (p.photos || []).filter(Boolean)
 }));
 export const pic = (name, small) => `proyek/${name}${small ? "-kecil" : ""}.webp`;
@@ -135,14 +144,16 @@ export function logo(name, cls = "") {
 }
 
 const isStudy = role => /^(S1|S2|S3|D3|D4)\b/.test(role);
-export const EXP = D.experience.map(([period, role, place, field, desc], i) => {
+export const EXP = D.experience.map(([period, role, place, field, desc, photo], i) => {
   const now = /sekarang/i.test(period);
   const years = period.match(/\d{4}/g) || [];
   const study = isStudy(role);
   const n = norm(place);
   const project = PROJECTS.find(p => { const t = norm(p.title); return n && t && (n.includes(t) || t.includes(n)); }) || null;
-  return { period, role, place, field, desc, i, now, study, label: study ? "Kuliah" : now ? "Kini" : years[years.length - 1] || period, project };
+  return { period, role, place, field, desc, photo: photo || "", i, now, study, label: study ? "Kuliah" : now ? "Kini" : years[years.length - 1] || period, project };
 });
+/* foto pengalaman: pengalaman/nama.webp (lebar asli, maks 1280) dan nama-kecil.webp (640) */
+export const expPic = (name, small) => `pengalaman/${name}${small ? "-kecil" : ""}.webp`;
 
 export const CREDS = D.credentials.map(([name, issuer, date, field, link, photo], i) => ({ name, issuer, date, field, link, photo, i }));
 export const credColor = c => ({ design: "#2f7bf6", code: "#3a3a3c", both: "#8e8e93" }[c.field] || "#8e8e93");
