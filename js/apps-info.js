@@ -188,6 +188,7 @@ registerApp("cv", {
     $(".cv-act", sheet).append(
       /* unduhan = PDF dari pemilik (data.js cvFile), bukan cetakan lembar ini */
       h("a", { class: "btn sm", href: D.cvFile, download: D.cvName }, frag(ic("download")), "Unduh CV"),
+      D.pdfFile ? h("a", { class: "btn sm ghost", href: D.pdfFile, download: D.pdfName, title: "Unduh portofolio (PDF)" }, frag(ic("download")), "Portofolio") : "",
       h("a", { class: "btn sm ghost", href: mailLink("Halo dari portofolio", "") }, frag(ic("mail")), "Email"));
     w.body.append(h("div", { class: "cv" }, sheet));
     return {};

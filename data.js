@@ -10,6 +10,9 @@ const DATA = {
   /* CV yang diunduh dari aplikasi CV (file PDF dari pemilik, 28 Des 2026). Tampilan CV di web tetap dibuat dari data di file ini. */
   cvFile: "cv/CV_Muh_Bintang_Putra_Erfin.pdf",
   cvName: "CV_Muh Bintang Putra Erfin.pdf",
+  /* portofolio versi PDF (semua karya), dibuat dari situs ini dengan npm run pdf (29 Des 2026). Tombolnya di jendela Karya dan aplikasi CV. */
+  pdfFile: "cv/Portofolio_Muh_Bintang_Putra_Erfin.pdf",
+  pdfName: "Portofolio_Muh Bintang Putra Erfin.pdf",
 
   /* peran yang berganti di Home. [peran, tanda: design | code | both] */
   roles: [["Graphic Designer", "design"], ["UI/UX Designer", "both"], ["Mobile & Web Developer", "code"]],

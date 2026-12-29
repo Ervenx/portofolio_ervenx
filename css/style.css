@@ -500,7 +500,8 @@ button.wg-h:hover { background: var(--hover); }
 .wk-f[aria-pressed=true] { background: var(--blue); color: #fff; }
 .wk-f[aria-pressed=true] .i, .wk-f[aria-pressed=true] .n { color: rgba(255, 255, 255, .85); }
 .wk-main { min-width: 0; overflow: auto; overscroll-behavior: contain; padding: 6px 20px 28px; }
-.wk-head { display: flex; align-items: baseline; gap: 10px; margin: 4px 0 16px; }
+.wk-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 4px 0 16px; }
+.wk-pdf { align-self: center; margin-left: auto; }
 .wk-head h3 { font-size: 22px; font-weight: 700; letter-spacing: -.03em; }
 .wk-head small { font-size: 13px; color: var(--mute); }
 .search { display: flex; align-items: center; gap: 6px; height: 32px; width: min(250px, 36vw); padding: 0 10px; border-radius: 9px; background: var(--card2); box-shadow: inset 0 0 0 1px var(--line); color: var(--mute); }

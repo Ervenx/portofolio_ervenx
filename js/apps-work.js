@@ -1,5 +1,5 @@
 /* Aplikasi Karya (daftar proyek), Proyek (studi kasus sebagai obrolan), dan Foto. */
-import { $, $$, h, C, PROJECTS, pic, logo, norm, cap, reduced, enter, play, SOFT, EASE_IO, frag } from "./core.js";
+import { $, $$, h, C, D, PROJECTS, pic, logo, norm, cap, reduced, enter, play, SOFT, EASE_IO, frag } from "./core.js";
 import { ic } from "./icons.js";
 import { registerApp, openApp, getWin } from "./desktop.js";
 import { zoom } from "./zoom.js";
@@ -41,7 +41,9 @@ registerApp("work", {
     w.tools.append(search);
     const headT = h("h3"), headN = h("small", { "aria-live": "polite" });
     const grid = h("div", { class: "grid" });
-    const main = h("div", { class: "wk-main" }, h("div", { class: "wk-head" }, headT, headN), grid);
+    /* semua karya dalam satu PDF (data.js pdfFile) */
+    const pdf = D.pdfFile ? h("a", { class: "btn ghost sm wk-pdf", href: D.pdfFile, download: D.pdfName, title: "Unduh portofolio (PDF)" }, frag(ic("download")), "Unduh PDF") : null;
+    const main = h("div", { class: "wk-main" }, h("div", { class: "wk-head" }, headT, headN, pdf), grid);
     w.body.append(h("div", { class: "wk" }, side, main));
 
     const cards = new Map();
