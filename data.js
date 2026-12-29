@@ -177,7 +177,7 @@ const DATA = {
   /* bagian Experience di web: sama dengan profil LinkedIn (urutan, jabatan, tempat, periode); deskripsi diringkas.
      [periode, jabatan, tempat, bidang: design | code | both, deskripsi] */
   experience: [
-    ["Juli 2025 – sekarang", "Computer Lab Assistant", "Information Retrieval Laboratory", "code",
+    ["September 2025 – sekarang", "Computer Lab Assistant", "Information Retrieval Laboratory", "code",
       { id: "Mengajar dan mendampingi praktikum, menyusun modul praktikum, serta merawat perangkat lunak dan perangkat keras lab tiap semester. Ikut menyelenggarakan workshop tahunan bersama asisten lain.",
         en: "Teaching and assisting practicum sessions, preparing practicum modules, and maintaining the lab's software and hardware every semester. Also helps run the annual workshop with the other assistants." }],
     ["Oktober – Desember 2026", "Graphic Design Intern", "Damelin.id", "design",
