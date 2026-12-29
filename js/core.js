@@ -80,10 +80,10 @@ export function stopAnims(el) { el?.getAnimations?.().forEach(a => a.cancel()); 
 export const firstName = D.name.trim().split(/\s+/).pop();
 export const city = D.city.split(",")[0].trim();
 export const FIELD = { design: "Desain", code: "Programming", both: "Desain dan programming", "": "Umum" };
-/* kategori karya (29 Des 2026, permintaan pemilik): desain sosmed, UI/UX, programming. Isi tiap proyek dari cats di data.js
+/* kategori karya (29 Des 2026, permintaan pemilik): desain (sosial media), UI/UX, programming. Label "Desain" saja, bukan "Desain sosmed" (terlalu padat di sidebar, permintaan pemilik). Isi tiap proyek dari cats di data.js
    (boleh lebih dari satu); tanpa cats: field design = sosmed, code = programming. short = label di tombol yang sempit */
 export const CATS = [
-  { key: "sosmed", label: "Desain sosmed", short: "Sosmed", icon: "pen" },
+  { key: "sosmed", label: "Desain", short: "Desain", icon: "pen" },
   { key: "uiux", label: "UI/UX", short: "UI/UX", icon: "layers" },
   { key: "code", label: "Programming", short: "Programming", icon: "code" }
 ];
