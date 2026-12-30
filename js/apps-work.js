@@ -1,12 +1,12 @@
 /* Aplikasi Karya (daftar proyek), Proyek (studi kasus sebagai obrolan), dan Foto. */
-import { $, $$, h, C, D, PROJECTS, CATS, pic, logo, norm, cap, reduced, enter, play, SOFT, EASE_IO, frag } from "./core.js";
+import { $, $$, h, C, D, PROJECTS, CATS, pic, logo, norm, cap, uz, reduced, enter, play, SOFT, EASE_IO, frag } from "./core.js";
 import { ic } from "./icons.js";
 import { registerApp, openApp, getWin } from "./desktop.js";
 import { zoom } from "./zoom.js";
 
 const sentences = s => (s.match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g) || [s]).map(x => x.trim()).filter(Boolean);
 const firstSentence = s => sentences(s)[0];
-const ins = (inner, outer) => [inner.top - outer.top, outer.right - inner.right, outer.bottom - inner.bottom, inner.left - outer.left].map(v => `${Math.max(0, v).toFixed(1)}px`).join(" ");
+const ins = (inner, outer, k) => [inner.top - outer.top, outer.right - inner.right, outer.bottom - inner.bottom, inner.left - outer.left].map(v => `${Math.max(0, v / k).toFixed(1)}px`).join(" ");
 
 /* jenis karya dan jumlahnya, terbanyak dulu */
 const KINDS = (() => {
@@ -76,7 +76,7 @@ registerApp("work", {
       list.forEach((p, i) => {
         const el = cards.get(p.id), a = before.get(p.id), b = el.getBoundingClientRect();
         if (a) {
-          const dx = a.left - b.left, dy = a.top - b.top;
+          const z = uz(el), dx = (a.left - b.left) / z, dy = (a.top - b.top) / z;
           if (Math.abs(dx) + Math.abs(dy) > 1) el.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: "none" }], { duration: 560, easing: SOFT });
         } else el.animate([{ opacity: 0, transform: "scale(.92)" }, { opacity: 1, transform: "none" }], { duration: 460, delay: 40 + i * 25, easing: SOFT, fill: "backwards" });
       });
@@ -234,18 +234,18 @@ function cardToWindow(w, params, opts) {
   if (!src || !target || reduced) return false;
   const a = src.getBoundingClientRect(), cr = card.getBoundingClientRect(), r = w.el.getBoundingClientRect(), b = target.getBoundingClientRect();
   if (!a.width || !b.width) return false;
-  const s = a.width / b.width;
+  const s = a.width / b.width, z = uz(w.el);
   const ghost = h("img", { class: "fx-ghost", src: src.currentSrc || src.src, alt: "", style: { width: `${b.width}px`, height: `${b.height}px` } });
   document.body.append(ghost);
   target.style.visibility = "hidden";
   src.style.visibility = "hidden";
-  enter(w.el, [{ clipPath: `inset(${ins(cr, r)} round 16px)` }, { clipPath: "inset(0px 0px 0px 0px round 16px)" }], { duration: 660, easing: SOFT });
+  enter(w.el, [{ clipPath: `inset(${ins(cr, r, z)} round 16px)` }, { clipPath: "inset(0px 0px 0px 0px round 16px)" }], { duration: 660, easing: SOFT });
   const wm = $(".pj-wm", w.body);
   if (wm) enter(wm, { scale: [".8", "1"], opacity: [0, .05] }, { duration: 900, delay: 120, easing: SOFT });
   [$(".pj-head", w.body), $(".thread", w.body)].forEach((el, i) => el && enter(el, [{ opacity: 0, transform: "translateY(22px)" }, { opacity: 1, transform: "none" }], { duration: 600, delay: 230 + i * 70, easing: SOFT }));
   ghost.animate([
-    { transform: `translate(${a.left}px,${a.top}px) scale(${s})`, borderRadius: `${(14 / s).toFixed(1)}px` },
-    { transform: `translate(${b.left}px,${b.top}px) scale(1)`, borderRadius: "18px" }
+    { transform: `translate(${a.left}px,${a.top}px) scale(${s})`, borderRadius: `${(14 * z / s).toFixed(1)}px` },
+    { transform: `translate(${b.left}px,${b.top}px) scale(1)`, borderRadius: `${18 * z}px` }
   ], { duration: 660, easing: SOFT, fill: "forwards" }).finished.then(() => {
     target.style.visibility = ""; src.style.visibility = ""; ghost.remove();
   }, () => { target.style.visibility = ""; src.style.visibility = ""; ghost.remove(); });
@@ -261,14 +261,14 @@ async function windowToCard(w) {
   const sc = work.hooks.scroller;
   if (sc) {
     const cR = card.getBoundingClientRect(), sR = sc.getBoundingClientRect();
-    if (cR.top < sR.top || cR.bottom > sR.bottom) sc.scrollTop += cR.top - sR.top - Math.max(0, (sR.height - cR.height) / 2);
+    if (cR.top < sR.top || cR.bottom > sR.bottom) sc.scrollTop += (cR.top - sR.top - Math.max(0, (sR.height - cR.height) / 2)) / uz(sc);
   }
   const th = $(".th img", card);
-  const r = w.el.getBoundingClientRect(), cr = card.getBoundingClientRect(), t = th.getBoundingClientRect(), a = img.getBoundingClientRect(), body = w.body.getBoundingClientRect();
+  const r = w.el.getBoundingClientRect(), cr = card.getBoundingClientRect(), t = th.getBoundingClientRect(), a = img.getBoundingClientRect(), body = w.body.getBoundingClientRect(), z = uz(w.el);
   const anims = [play(w.el, [
     { clipPath: "inset(0px 0px 0px 0px round 16px)", opacity: 1 },
-    { clipPath: `inset(${ins(cr, r)} round 16px)`, opacity: 1, offset: .72 },
-    { clipPath: `inset(${ins(cr, r)} round 16px)`, opacity: 0 }
+    { clipPath: `inset(${ins(cr, r, z)} round 16px)`, opacity: 1, offset: .72 },
+    { clipPath: `inset(${ins(cr, r, z)} round 16px)`, opacity: 0 }
   ], { duration: 580, easing: SOFT })];
   if (a.bottom > body.top + 30 && a.top < body.bottom - 30 && t.width) {
     const s = t.width / a.width;
@@ -277,8 +277,8 @@ async function windowToCard(w) {
     img.style.visibility = "hidden";
     th.style.visibility = "hidden";
     anims.push(ghost.animate([
-      { transform: `translate(${a.left}px,${a.top}px) scale(1)`, borderRadius: "18px" },
-      { transform: `translate(${t.left}px,${t.top}px) scale(${s})`, borderRadius: `${(14 / s).toFixed(1)}px` }
+      { transform: `translate(${a.left}px,${a.top}px) scale(1)`, borderRadius: `${18 * z}px` },
+      { transform: `translate(${t.left}px,${t.top}px) scale(${s})`, borderRadius: `${(14 * z / s).toFixed(1)}px` }
     ], { duration: 580, easing: SOFT, fill: "forwards" }).finished.catch(() => {}).then(() => { th.style.visibility = ""; ghost.remove(); }));
   }
   await Promise.all(anims);

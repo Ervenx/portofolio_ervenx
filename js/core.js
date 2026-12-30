@@ -54,6 +54,9 @@ export const frame = () => new Promise(r => requestAnimationFrame(() => r()));
 export const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 export const narrow = () => innerWidth < 760;
+/* skala tampilan desktop (--uz di CSS). getBoundingClientRect dan clientX memakai piksel layar, sedangkan px di gaya
+   dan animasi elemen yang di-zoom ikut diperkecil: bagi dengan uz(el) dulu */
+export const uz = el => el.currentCSSZoom || 1;
 
 export const EASE = "cubic-bezier(.2,.8,.2,1)";
 export const EASE_IO = "cubic-bezier(.65,0,.35,1)";

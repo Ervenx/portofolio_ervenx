@@ -1,6 +1,6 @@
 /* Desktop: wallpaper, widget, dock, dan pengelola jendela
    (buka, fokus, geser, perbesar, kecilkan ala genie ke dock, tutup). */
-import { $, $$, h, clamp, lerp, wait, reduced, narrow, finePointer, enter, play, SOFT, SPRING, EASE_IO, emit, EXP, CREDS, TOOLS, PROJECTS, credIcon, cityTime, two, pic, logo } from "./core.js";
+import { $, $$, h, uz, clamp, lerp, wait, reduced, narrow, finePointer, enter, play, SOFT, SPRING, EASE_IO, emit, EXP, CREDS, TOOLS, PROJECTS, credIcon, cityTime, two, pic, logo } from "./core.js";
 import { APP_ICON, wallpaper, wxIcon, wxKind, wxLabel } from "./icons.js";
 import { lockScroll, unlockScroll } from "./scroll.js";
 import { menubarDesk, markNav } from "./ui.js";
@@ -110,7 +110,8 @@ export async function openDesk() {
   await wait(820);
   const w = openApp("work", { landing: true }, { anim: "none" });
   const r = w.el.getBoundingClientRect();
-  const ins = [fr.top - r.top, r.right - fr.right, r.bottom - fr.bottom, fr.left - r.left].map(v => `${Math.max(0, v).toFixed(1)}px`).join(" ");
+  const k = uz(w.el);
+  const ins = [fr.top - r.top, r.right - fr.right, r.bottom - fr.bottom, fr.left - r.left].map(v => `${Math.max(0, v / k).toFixed(1)}px`).join(" ");
   const tint = h("div", { class: "win-tint", "aria-hidden": "true" });
   w.el.append(tint);
   enter(w.el, [{ clipPath: `inset(${ins} round 22px)` }, { clipPath: "inset(0px 0px 0px 0px round 16px)" }], { duration: 680, easing: SOFT });
@@ -131,7 +132,7 @@ export async function openDesk() {
       const cut = [Math.max(0, sc.top - t.top), Math.max(0, t.bottom - sc.bottom)].map(v => `${(v / s).toFixed(1)}px`);
       return play(img, [
         { transform: from, clipPath: "inset(-96px -96px -96px -96px)", borderRadius: "12px", boxShadow: "0 16px 40px 0 rgba(0,0,0,.25), 0 0 0 1px rgba(255,255,255,.5)" },
-        { transform: `translate(${t.left.toFixed(1)}px,${t.top.toFixed(1)}px) rotate(0deg) scale(${s.toFixed(4)})`, clipPath: `inset(${cut[0]} 0px ${cut[1]} 0px)`, borderRadius: `${(14 / s).toFixed(2)}px`, boxShadow: "0 0 0 0 rgba(0,0,0,0), 0 0 0 1px rgba(255,255,255,0)" }
+        { transform: `translate(${t.left.toFixed(1)}px,${t.top.toFixed(1)}px) rotate(0deg) scale(${s.toFixed(4)})`, clipPath: `inset(${cut[0]} 0px ${cut[1]} 0px)`, borderRadius: `${(14 * uz(th) / s).toFixed(2)}px`, boxShadow: "0 0 0 0 rgba(0,0,0,0), 0 0 0 1px rgba(255,255,255,0)" }
       ], { duration: 680, delay: k * 55, easing: SOFT })
         .then(() => { w.hooks.land?.(img.dataset.id); img.remove(); });
     }
@@ -271,11 +272,11 @@ function makeWin(id, params) {
 function drag(w) {
   w.bar.addEventListener("pointerdown", e => {
     if (e.button !== 0 || e.target.closest("button, input, a, label, .search") || narrow() || w.maxed || w.def.kind === "max") return;
-    const r0 = { ...w.rect }, x0 = e.clientX, y0 = e.clientY;
+    const r0 = { ...w.rect }, x0 = e.clientX, y0 = e.clientY, k = uz(w.el);
     let moved = false;
     w.bar.setPointerCapture(e.pointerId);
     const move = ev => {
-      const dx = ev.clientX - x0, dy = ev.clientY - y0;
+      const dx = (ev.clientX - x0) / k, dy = (ev.clientY - y0) / k;
       if (!moved && Math.abs(dx) + Math.abs(dy) < 3) return;
       moved = true; w.moved = true;
       w.rect = clampRect({ ...r0, x: r0.x + dx, y: r0.y + dy });
@@ -321,8 +322,8 @@ export function openApp(id, params = {}, opts = {}) {
 
 /* kebalikan zoomIn: mengecil ke ikon dock-nya */
 function zoomOut(w, to) {
-  const r = w.el.getBoundingClientRect(), f = to.getBoundingClientRect();
-  w.el.style.transformOrigin = `${(f.left + f.width / 2 - r.left).toFixed(1)}px ${(f.top + f.height / 2 - r.top).toFixed(1)}px`;
+  const r = w.el.getBoundingClientRect(), f = to.getBoundingClientRect(), k = uz(w.el);
+  w.el.style.transformOrigin = `${((f.left + f.width / 2 - r.left) / k).toFixed(1)}px ${((f.top + f.height / 2 - r.top) / k).toFixed(1)}px`;
   return play(w.el, [{ opacity: 1, transform: "none" }, { opacity: 1, offset: .55 }, { opacity: 0, transform: "scale(.14)" }], { duration: 420, easing: "cubic-bezier(.55,0,.75,.35)" });
 }
 function zoomIn(w, from) {
@@ -333,7 +334,8 @@ function zoomIn(w, from) {
     const f = from.getBoundingClientRect();
     if (f.width) { ox = f.left + f.width / 2 - r.left; oy = f.top + f.height / 2 - r.top; }
   }
-  w.el.style.transformOrigin = `${ox.toFixed(1)}px ${oy.toFixed(1)}px`;
+  const k = uz(w.el);
+  w.el.style.transformOrigin = `${(ox / k).toFixed(1)}px ${(oy / k).toFixed(1)}px`;
   enter(w.el, [{ opacity: 0, transform: "scale(.16)" }, { opacity: 1, offset: .3 }, { opacity: 1, transform: "none" }], { duration: 560, easing: SOFT })
     .then(() => { w.el.style.transformOrigin = ""; });
 }
@@ -367,9 +369,9 @@ function toggleMax(w) {
   w.maxed = !w.maxed;
   place(w);
   if (reduced) return;
-  const b = w.el.getBoundingClientRect();
+  const b = w.el.getBoundingClientRect(), k = uz(w.el);
   w.el.animate([
-    { transformOrigin: "0 0", transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width},${a.height / b.height})` },
+    { transformOrigin: "0 0", transform: `translate(${(a.left - b.left) / k}px,${(a.top - b.top) / k}px) scale(${a.width / b.width},${a.height / b.height})` },
     { transformOrigin: "0 0", transform: "none" }
   ], { duration: 460, easing: SOFT });
 }
@@ -392,13 +394,13 @@ function geniePolyX(W, H, iy, ih, q, t) {
 }
 function genieFrames(w) {
   const btn = dockBtn(w.def.dockAs || w.id);
-  const r = w.el.getBoundingClientRect(), d = btn.getBoundingClientRect();
-  const W = r.width, H = r.height;
-  const ix = d.left + d.width / 2 - r.left, iy = d.top + d.height / 2 - r.top, iw = d.width * .8;
+  const r = w.el.getBoundingClientRect(), d = btn.getBoundingClientRect(), k = uz(w.el);
+  const W = r.width / k, H = r.height / k;
+  const ix = (d.left + d.width / 2 - r.left) / k, iy = (d.top + d.height / 2 - r.top) / k, iw = d.width / k * .8;
   w.el.style.transformOrigin = `${ix.toFixed(1)}px ${iy.toFixed(1)}px`;
-  const end = clamp(d.width / W, .03, .3);
+  const end = clamp(d.width / r.width, .03, .3);
   if (vdock()) {
-    const ih = d.height * .8;
+    const ih = d.height / k * .8;
     return [
       { clipPath: geniePolyX(W, H, iy, ih, 0, 0), transform: "scale(1)", opacity: 1, offset: 0, easing: "cubic-bezier(.45,0,.6,1)" },
       { clipPath: geniePolyX(W, H, iy, ih, 1, 0), transform: "scale(.94)", opacity: 1, offset: .38, easing: "cubic-bezier(.4,0,.7,.6)" },
@@ -463,8 +465,9 @@ function buildDock() {
   const step = () => {
     raf = 0;
     let moving = false;
+    const reach = 74 * uz(dock);
     for (const b of btns()) {
-      const target = mx == null || narrow() ? 1 : 1 + .58 * Math.exp(-Math.pow((mx - (b._c || 0)) / 74, 2));
+      const target = mx == null || narrow() ? 1 : 1 + .58 * Math.exp(-Math.pow((mx - (b._c || 0)) / reach, 2));
       const m = (b._m ?? 1) + (target - (b._m ?? 1)) * .3;
       b._m = Math.abs(m - target) < .002 ? target : m;
       if (b._m !== target) moving = true;
@@ -513,7 +516,7 @@ function refreshDock() {
 /* ---------- kertas (widget) yang ditempel di blueprint: selotip, paku payung, kertas bergaris dan milimeter ---------- */
 function buildWidgets() {
   /* pengalaman: kertas bergaris */
-  const n = innerHeight >= 860 ? 3 : 2;
+  const n = innerHeight / uz(papers) >= 860 ? 3 : 2;
   const ex = h("section", { class: "wg paper lined tape", style: { "--r": "-1.4deg", "--tr": "-4deg" }, "aria-label": "Pengalaman" });
   ex.append(h("button", { class: "wg-h", type: "button", onclick: e => openApp("experience", {}, { from: e.currentTarget }) }, "Pengalaman", h("small", null, `${EXP.length}`)));
   const tl = h("div", { class: "tl" });
