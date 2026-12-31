@@ -9,6 +9,7 @@ import "./apps-work.js";
 import "./apps-info.js";
 import "./apps-talk.js";
 import { introWanted, playIntro } from "./intro.js";
+import { initStat } from "./stat.js";
 
 window.__boot = true;
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -45,6 +46,7 @@ initStory({
   blocked: () => deskOpen() || deskBusy() || introOn || navBusy
 });
 initDesk();
+initStat();
 
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-go]");

@@ -3,6 +3,7 @@ import { $, $$, h, C, D, PROJECTS, CATS, pic, logo, norm, cap, uz, reduced, ente
 import { ic } from "./icons.js";
 import { registerApp, openApp, getWin } from "./desktop.js";
 import { zoom } from "./zoom.js";
+import { track } from "./stat.js";
 
 const sentences = s => (s.match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g) || [s]).map(x => x.trim()).filter(Boolean);
 const firstSentence = s => sentences(s)[0];
@@ -135,6 +136,7 @@ registerApp("project", {
     function show(id, initial) {
       const p = PROJECTS.find(x => x.id === id) || PROJECTS[0];
       w.pid = p.id;
+      track(`proyek-${p.id}`, `Proyek: ${p.title}`);
       w.setTitle(p.title);
       tabName.textContent = p.title;
       io?.disconnect();
